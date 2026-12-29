@@ -1,0 +1,106 @@
+# Original practice sentences (written for this project, one per line).
+# Lines starting with '#' are ignored. Add your own, keep each under ~120 characters.
+A clean dataset is worth more than a clever model trained on messy rows.
+Every pipeline fails eventually, so build the ones that fail loudly and recover quickly.
+The query ran in two seconds after we added an index on the customer column.
+Version control lets a team travel back in time and ask what exactly changed.
+Tests are the cheapest insurance a developer will ever buy.
+Small functions with clear names make large programs easy to read.
+A database schema is a promise about the shape of the truth.
+Good logging tells you what happened, and great logging tells you why.
+Before you optimize anything, measure it, because the slow part is rarely where you expect.
+Data engineers move information from where it is created to where it creates value.
+Never trust a number until you know where it came from and who touched it last.
+A dashboard is only as honest as the query behind the chart.
+Write the test first and the code will usually tell you what it wants to be.
+Caching is easy until the moment you need to know when to throw something away.
+The best documentation is a short example that actually runs.
+Automation turns a tedious afternoon into a single command and a cup of tea.
+Reliable software is mostly careful handling of the boring edge cases.
+Naming things is hard, but naming them badly is much harder to live with.
+A pull request should tell a story that a tired reviewer can follow.
+Secrets belong in environment variables, never in the repository.
+Continuous integration is a friend who checks your work every single time.
+Backups that have never been restored are only a hopeful rumor.
+Rows, columns, joins and filters can answer almost any question if you ask it clearly.
+The cloud is simply someone else's computer with a very good billing page.
+Idempotent jobs can be run twice without anyone getting hurt.
+Schema migrations should be small, reversible and boring.
+A fast typist still needs a slow, careful look at the final result.
+Readable code is a gift to your future self at two in the morning.
+The simplest design that passes the tests is usually the right one for today.
+Monitoring should wake you up for real problems and let you sleep through noise.
+The northern lights danced above the frozen harbour like green silk in the wind.
+A cold Atlantic fog rolled over the hills and swallowed the little fishing boats.
+Icebergs drift slowly past the coast each spring, bright and silent and enormous.
+The trail wound through spruce trees and ended at a cliff above the roaring sea.
+Morning light spilled across the lake and turned the mist into gold.
+Puffins gather on the rocky islands every summer to raise their young.
+Snow fell all night, and by dawn the whole street had gone quiet and white.
+A river keeps its shape by never refusing to change direction.
+The old lighthouse has guided sailors home through a hundred long winters.
+Wild blueberries grow along the barrens and taste best when picked in the cool of morning.
+Waves hammered the rocks while gulls circled patiently overhead.
+The forest smelled of rain, pine needles and wet stone after the storm.
+A single candle can light a whole room if the night is dark enough.
+Coffee steamed on the table while the rain tapped softly against the window.
+She packed a small bag, locked the door and walked toward the station without looking back.
+The train arrived exactly on time, which surprised everyone on the platform.
+He practised every evening until the difficult piece finally felt easy.
+A good question can be more useful than a quick answer.
+Learning a skill takes patience, curiosity and a lot of small repetitions.
+The market was loud with laughter, bargaining and the smell of fresh bread.
+Kindness costs nothing, yet it often changes the whole day for someone else.
+We walked home slowly, talking about nothing and everything at the same time.
+A short break and a glass of water can fix more problems than another hour of stress.
+The library was silent except for the soft turning of pages.
+Every expert was once a beginner who refused to give up.
+Courage is not the absence of fear but the decision to move forward anyway.
+The best meals are shared slowly with people who make you laugh.
+A map shows where you are, but only you decide where to go next.
+Progress rarely looks dramatic from the inside, yet it adds up quietly over time.
+Small habits repeated daily will outperform big plans that are never started.
+Tell the truth, keep your promises and the rest tends to take care of itself.
+A calm mind sees a clear path where a hurried mind sees only walls.
+The festival lights reflected in the harbour and made the water look alive.
+Cities are made of stories that thousands of strangers write by accident every day.
+The bridge swayed gently, but everyone who crossed it felt perfectly safe.
+Hot soup, warm socks and a good book make a perfect winter evening.
+Quick brown foxes do jump over lazy dogs, but only when nobody is watching.
+Pack my box with five dozen liquor jugs before the sun goes down.
+How vexingly quick daft zebras jump when the music starts to play.
+Sphinx of black quartz, judge my vow and write it down carefully.
+The five boxing wizards jump quickly across the moonlit courtyard.
+Typing faster starts with typing accurately, because every correction costs more time than care.
+Keep your wrists relaxed, your eyes on the screen and your fingers on the home row.
+Rhythm matters more than raw speed, so aim for a smooth and steady pace.
+Look ahead at the next word while your fingers finish the current one.
+Mistakes are information, so slow down and notice which keys keep tripping you up.
+Ten minutes of focused practice beats an hour of distracted tapping.
+Posture, light and a comfortable keyboard make every session easier on the body.
+Accuracy first, speed second, and confidence will arrive on its own schedule.
+A steady score of ninety-five percent accuracy is a stronger base than a lucky fast run.
+Consistency turns today's effort into tomorrow's reflex.
+An engineer reads the error message slowly before touching any code.
+The deployment finished at midnight, and the health check turned green at once.
+She renamed the variable, reran the tests and watched every line pass.
+Every release needs a changelog, a tag and a person who is ready to roll it back.
+The report compared revenue across four regions and highlighted the quiet winner.
+Analysts ask why the numbers moved, and engineers make sure they can ask it tomorrow too.
+Our streaming job processes thousands of events per second without losing a single record.
+A well-labelled chart can replace three paragraphs of explanation.
+Missing values are not a nuisance, they are a clue about how the data was collected.
+Join the tables carefully, because a duplicated key can quietly double your revenue.
+Open source works because strangers choose to be generous with their time.
+The container started in seconds and ran identically on every laptop in the team.
+Security is a habit, not a feature you add at the end of the project.
+Documentation should answer the question a new teammate will ask on their first day.
+Refactoring is the quiet work that keeps a fast project fast.
+The API returned a clear error, a helpful message and the right status code.
+A good commit message explains why the change was needed, not just what changed.
+Treat every warning as a small conversation with your future self.
+Latency is the time you wait, and throughput is how much you get done while waiting.
+Measure twice, deploy once, and keep a rollback plan within reach.
+The students gathered around one screen, debating the best way to sort the list.
+A sunny afternoon, a long road and a playlist are all you need for a good trip.
+Practice makes progress, and progress makes practice more enjoyable.

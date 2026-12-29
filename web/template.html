@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Tester v2 &mdash; test your speed and accuracy</title>
+<meta name="description" content="A fast, clean typing test with live WPM, accuracy, a speed trend and a per-key error heatmap. Runs in your browser; your data never leaves your device.">
+<meta property="og:title" content="Typing Tester v2">
+<meta property="og:description" content="Live WPM, accuracy, a speed trend and a per-key error heatmap. Runs entirely in your browser.">
+<style>
+:root{--bg:#0f1419;--panel:#18202a;--hi:#223041;--text:#e6edf3;--dim:#6b7785;--good:#3ddc97;--bad:#ff5d73;--badbg:#4a1d28;--accent:#4cc9f0;--warn:#ffb454;
+--mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace;--ui:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 22px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.02em}.logo span{color:var(--accent)}
+nav a{margin-left:18px;font-size:14px;color:var(--dim)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{background:var(--panel);color:var(--dim);border:1px solid transparent;border-radius:999px;padding:8px 16px;font:600 13px var(--ui);cursor:pointer}
+.pill:hover{color:var(--text)}.pill.on{background:var(--hi);color:var(--accent);border-color:var(--accent)}
+.spacer{flex:1}
+#clock{font-size:42px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
+.bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:18px}
+#fill{height:100%;width:0;background:var(--accent);transition:width .1s linear}
+#box{background:var(--panel);border-radius:12px;padding:0 26px;height:calc(1.9em*5);font:24px/1.9 var(--mono);overflow:hidden;position:relative;cursor:text;outline:none}
+#box:focus-within{box-shadow:0 0 0 2px rgba(76,201,240,.35)}
+#words{position:relative;transition:transform .12s ease;color:var(--dim);word-break:break-word}
+#words span.ok{color:var(--good)}#words span.bad{color:var(--bad);background:var(--badbg);border-radius:3px}
+#words span.cur{background:var(--hi);color:var(--text);border-radius:3px;box-shadow:0 2px 0 var(--accent)}
+#hint{text-align:center;color:var(--dim);font-size:14px;margin:16px 0 4px}
+kbd{background:var(--hi);border-radius:5px;padding:2px 7px;font:12px var(--mono);color:var(--text)}
+.live{display:flex;gap:44px;margin:18px 0 6px}
+.k{font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:700;text-transform:uppercase}
+.v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.acc{color:var(--accent)}.warn{color:var(--warn)}
+.card{background:var(--panel);border-radius:12px;padding:18px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}#box{font-size:19px}.live{gap:24px}#clock{font-size:30px;min-width:0}}
+#results{display:none;margin-top:4px}
+#results h2{margin:0 0 4px;font-size:15px;color:var(--dim)}
+#pb{color:var(--warn);font-weight:800;font-size:18px;margin-bottom:10px;display:none}
+canvas{width:100%;display:block}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--hi);color:var(--text);border:0;border-radius:8px;padding:11px 22px;font:700 14px var(--ui);cursor:pointer}
+.btn.primary{background:var(--accent);color:#06202b}.btn:hover{filter:brightness(1.12)}
+section.prog{margin-top:44px}
+section.prog h2{font-size:20px;margin:0 0 14px}
+h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 0 8px}
+.kb{display:flex;flex-direction:column;gap:6px;align-items:center;padding:20px 10px}
+.row{display:flex;gap:6px}
+.key{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 15px var(--mono);background:var(--hi);color:var(--text);position:relative}
+.key small{position:absolute;bottom:2px;right:5px;font:600 9px var(--ui);opacity:.75}
+.space{width:290px}
+.legend{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--dim);font-size:12px;margin-top:6px}
+.legend i{display:inline-block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--hi),var(--bad))}
+.empty{color:var(--dim);font-size:14px;text-align:center;padding:30px 0}
+footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-height:1.7}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">typing<span>.</span>tester <span style="font-size:13px;color:var(--dim);font-weight:600">v2</span></div>
+    <nav><a href="#progress">My progress</a><a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">GitHub</a></nav>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="pill" data-kind="time" data-n="15">15s</button>
+    <button class="pill on" data-kind="time" data-n="30">30s</button>
+    <button class="pill" data-kind="time" data-n="60">60s</button>
+    <button class="pill" data-kind="words" data-n="25">25 words</button>
+    <span class="spacer"></span>
+    <div id="clock">30</div>
+  </div>
+  <div class="bar"><div id="fill"></div></div>
+
+  <div id="box" tabindex="0" aria-label="Typing area. Start typing to begin."><div id="words"></div></div>
+  <div id="hint">Start typing to begin &middot; <kbd>Tab</kbd> or <kbd>Esc</kbd> restarts &middot; <kbd>Backspace</kbd> fixes a mistake</div>
+  <input id="cap" class="sr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+
+  <div class="live" id="live">
+    <div><div class="k">WPM</div><div class="v good" id="lwpm">&ndash;</div></div>
+    <div><div class="k">Accuracy</div><div class="v acc" id="lacc">&ndash;</div></div>
+  </div>
+
+  <div id="results" class="card">
+    <div id="pb">New personal best!</div>
+    <h2>Results</h2>
+    <div class="grid" style="margin:12px 0">
+      <div class="card" style="background:var(--bg)"><div class="k">WPM</div><div class="v good" id="rwpm"></div></div>
+      <div class="card" style="background:var(--bg)"><div class="k">Accuracy</div><div class="v acc" id="racc"></div></div>
+      <div class="card" style="background:var(--bg)"><div class="k">Points</div><div class="v warn" id="rpts"></div></div>
+      <div class="card" style="background:var(--bg)"><div class="k">Level</div><div class="v" id="rlvl"></div></div>
+    </div>
+    <div style="color:var(--dim);font-size:14px" id="rmeta"></div>
+    <h3>Speed during the test (WPM)</h3>
+    <canvas id="spark" height="120"></canvas>
+    <div class="btns"><button class="btn primary" id="again">Try again <kbd style="margin-left:6px;background:rgba(0,0,0,.18);color:#06202b">Tab</kbd></button><button class="btn" id="copy">Copy result</button></div>
+  </div>
+
+  <section class="prog" id="progress">
+    <h2>Your progress</h2>
+    <div class="grid" id="totals"></div>
+    <h3>WPM over your last tests</h3>
+    <div class="card"><canvas id="trend" height="150"></canvas></div>
+    <h3>Which keys cost you the most</h3>
+    <div class="card kb" id="kb"></div>
+    <div class="legend">fewer errors <i></i> more errors &nbsp;&middot;&nbsp; grey = not enough data yet</div>
+    <div class="btns" style="justify-content:center"><button class="btn" id="wipe">Clear my data</button></div>
+  </section>
+
+  <footer>
+    Everything runs in your browser. Results are saved only on this device (localStorage).<br>
+    WPM = correct characters &divide; 5 &divide; minutes &middot; accuracy = correct &divide; typed.<br>
+    Built by <a href="https://kelechiede.dev" target="_blank" rel="noopener">Kelechi Ede</a> &middot; <a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">source on GitHub</a> &middot; MIT licence
+  </footer>
+</div>
+
+<script>
+"use strict";
+const SENTENCES = /*SENTENCES*/[];
+
+/* ---------- pure logic (mirrors typingtester/engine.py) ---------- */
+const MIN_SECONDS = 1, MAX_REALISTIC_WPM = 300;
+const correctCount = (typed, target) => { let c = 0; for (let i = 0; i < typed.length; i++) if (typed[i] === target[i]) c++; return c; };
+const accuracyOf = (typed, target) => typed.length ? Math.round(1000 * correctCount(typed, target) / typed.length) / 10 : 0;
+const netWpm = (typed, target, sec) => Math.round(10 * correctCount(typed, target) / 5 / (Math.max(sec, MIN_SECONDS) / 60)) / 10;
+const pointsOf = (wpm, acc) => Math.round(wpm * acc / 100);
+const levelFor = pts => 1 + Math.floor(Math.sqrt(Math.max(pts, 0) / 50));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function buildPassage(minChars) {
+  let pool = shuffle(SENTENCES), out = [], total = 0, i = 0;
+  while (total < minChars) { if (i >= pool.length) { pool = shuffle(SENTENCES); i = 0; } out.push(pool[i]); total += pool[i].length + 1; i++; }
+  return out.join(" ");
+}
+const buildWords = n => buildPassage(n * 8).split(" ").slice(0, n).join(" ");
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const history = () => store.get("tt2_history", []);
+const keyStats = () => store.get("tt2_keys", {});
+
+/* ---------- state ---------- */
+const $ = id => document.getElementById(id);
+let cfg = { kind: "time", n: 30 }, S = null, spans = [], topLine = 0, timer = null;
+
+function newTest() {
+  clearInterval(timer);
+  const target = cfg.kind === "time" ? buildPassage(cfg.n * 12) : buildWords(cfg.n);
+  S = { target, typed: [], t0: null, done: false, att: {}, err: {}, series: [] };
+  const w = $("words"); w.innerHTML = ""; w.style.transform = ""; topLine = 0; spans = [];
+  for (const ch of target) { const s = document.createElement("span"); s.textContent = ch; w.appendChild(s); spans.push(s); }
+  spans[0].className = "cur";
+  $("results").style.display = "none"; $("live").style.display = "flex"; $("hint").style.display = "block";
+  $("fill").style.width = "0"; $("clock").textContent = cfg.kind === "time" ? cfg.n : "0";
+  $("lwpm").textContent = "\u2013"; $("lacc").textContent = "\u2013";
+  $("box").focus({ preventScroll: true });
+}
+const elapsed = () => {
+  if (!S.t0) return 0;
+  const e = (performance.now() - S.t0) / 1000;
+  return cfg.kind === "time" ? Math.min(e, cfg.n) : e;
+};
+function paintLive() {
+  const typed = S.typed.join(""), e = elapsed();
+  $("lwpm").textContent = e >= 2 ? Math.round(netWpm(typed, S.target, e)) : "\u2013";
+  $("lacc").textContent = typed.length ? Math.round(accuracyOf(typed, S.target)) + "%" : "\u2013";
+  if (cfg.kind === "time") { $("clock").textContent = S.t0 ? Math.ceil(cfg.n - e) : cfg.n; $("fill").style.width = (100 * e / cfg.n) + "%"; }
+  else { $("clock").textContent = Math.floor(e); $("fill").style.width = (100 * S.typed.length / S.target.length) + "%"; }
+}
+function scrollToCursor() {
+  const i = Math.min(S.typed.length, spans.length - 1);
+  const lh = parseFloat(getComputedStyle($("words")).lineHeight) || 46;
+  const line = Math.floor(spans[i].offsetTop / lh), want = Math.max(0, line - 2);
+  if (want !== topLine) { topLine = want; $("words").style.transform = `translateY(${-want * lh}px)`; }
+}
+function press(ch) {
+  if (!S || S.done) return;
+  if (!S.t0) { S.t0 = performance.now(); timer = setInterval(tick, 100); $("hint").style.display = "none"; }
+  if (cfg.kind === "time" && (performance.now() - S.t0) / 1000 >= cfg.n) return finish();
+  const i = S.typed.length; if (i >= S.target.length) return;
+  const exp = S.target[i];
+  S.att[exp] = (S.att[exp] || 0) + 1;
+  if (ch !== exp) S.err[exp] = (S.err[exp] || 0) + 1;
+  S.typed.push(ch);
+  spans[i].className = ch === exp ? "ok" : "bad";
+  if (i + 1 < spans.length) spans[i + 1].className = "cur";
+  const sec = Math.floor(elapsed()); if (sec > S.series.length) S.series.push(netWpm(S.typed.join(""), S.target, elapsed()));
+  scrollToCursor(); paintLive();
+  if (S.typed.length >= S.target.length) finish();
+}
+function back() {
+  if (!S || S.done || !S.typed.length) return;
+  if (S.typed.length < spans.length) spans[S.typed.length].className = "";
+  S.typed.pop(); spans[S.typed.length].className = "cur"; scrollToCursor(); paintLive();
+}
+function tick() { if (S && !S.done) { paintLive(); if (cfg.kind === "time" && elapsed() >= cfg.n) finish(); } }
+
+function finish() {
+  if (!S || S.done) return;
+  S.done = true; clearInterval(timer);
+  const typed = S.typed.join(""), dur = elapsed();
+  if (!typed.length) return newTest();
+  const wpm = netWpm(typed, S.target, dur), acc = accuracyOf(typed, S.target), pts = pointsOf(wpm, acc);
+  const plausible = wpm <= MAX_REALISTIC_WPM;  // pasted or scripted input is not saved
+  const hist = history(), prevBest = hist.reduce((m, h) => Math.max(m, h.wpm), 0);
+  if (plausible) {
+    hist.push({ t: Date.now(), mode: cfg.kind + "-" + cfg.n, wpm, acc, pts, dur: Math.round(dur) });
+    store.set("tt2_history", hist.slice(-300));
+    const ks = keyStats();
+    for (const k in S.att) { const r = ks[k] || [0, 0]; ks[k] = [r[0] + S.att[k], r[1] + (S.err[k] || 0)]; }
+    store.set("tt2_keys", ks);
+  }
+  const total = hist.reduce((s, h) => s + h.pts, 0);
+  $("live").style.display = "none"; $("hint").style.display = "none"; $("results").style.display = "block";
+  $("pb").style.display = plausible && wpm > prevBest && hist.length > 1 ? "block" : "none";
+  $("rwpm").textContent = Math.round(wpm); $("racc").textContent = acc.toFixed(1) + "%";
+  $("rpts").textContent = "+" + pts; $("rlvl").textContent = levelFor(total);
+  const ok = correctCount(typed, S.target);
+  $("rmeta").textContent = `${ok} correct \u00b7 ${typed.length - ok} errors \u00b7 ` +
+    (cfg.kind === "time" ? cfg.n + "s test" : cfg.n + " words in " + Math.round(dur) + "s") +
+    (plausible ? "" : " \u00b7 NOT SAVED: faster than humanly possible (limit " + MAX_REALISTIC_WPM + " WPM)");
+  draw($("spark"), S.series.length > 1 ? S.series : [], "#3ddc97", "Too short for a speed curve \u2014 try a longer test.");
+  last = { wpm, acc, pts, mode: cfg.kind === "time" ? cfg.n + "s" : cfg.n + " words" };
+  renderProgress();
+  document.activeElement && document.activeElement.blur();  // stray keys must never press a button
+}
+let last = null;
+
+/* ---------- charts ---------- */
+function draw(cv, vals, color, emptyMsg) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute("height");
+  cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  g.font = "12px system-ui"; g.fillStyle = "#6b7785";
+  if (vals.length < 2) { g.textAlign = "center"; g.fillText(emptyMsg, w / 2, h / 2); return; }
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1, pad = 26;
+  const pt = (v, i) => [pad + (w - 2 * pad) * i / (vals.length - 1), h - pad - (h - 2 * pad) * (v - lo) / span];
+  g.strokeStyle = "#223041"; g.lineWidth = 1; g.beginPath(); g.moveTo(pad, h - pad); g.lineTo(w - pad, h - pad); g.stroke();
+  g.strokeStyle = color; g.lineWidth = 3; g.lineJoin = "round"; g.beginPath();
+  vals.forEach((v, i) => { const [x, y] = pt(v, i); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  g.fillStyle = color; vals.forEach((v, i) => { const [x, y] = pt(v, i); g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); });
+  g.fillStyle = "#6b7785"; g.textAlign = "left"; g.fillText(Math.round(hi), 4, 14); g.fillText(Math.round(lo), 4, h - 8);
+}
+function renderProgress() {
+  const h = history(), tests = h.length, best = h.reduce((m, x) => Math.max(m, x.wpm), 0);
+  const avg = tests ? h.reduce((s, x) => s + x.acc, 0) / tests : 0, pts = h.reduce((s, x) => s + x.pts, 0);
+  const card = (k, v, c) => `<div class="card"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`;
+  $("totals").innerHTML = card("Tests", tests, "") + card("Best WPM", Math.round(best), "good") + card("Avg accuracy", avg.toFixed(1) + "%", "acc") + card("Level", levelFor(pts), "warn");
+  draw($("trend"), h.slice(-30).map(x => x.wpm), "#4cc9f0", "Take a few tests to see your trend.");
+  const ks = keyStats(), rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+  const cell = (k, label, cls) => {
+    const [a, e] = ks[k] || [0, 0], rate = a >= 8 ? e / a : null;
+    const bg = rate === null ? "#2a3340" : `rgba(255,93,115,${Math.min(1, 0.12 + rate * 3.5)})`;
+    return `<div class="key ${cls || ""}" style="background:${bg}" title="${label}: ${a ? e + " errors in " + a + " tries" : "no data yet"}">${label}${rate !== null ? `<small>${Math.round(rate * 100)}%</small>` : ""}</div>`;
+  };
+  $("kb").innerHTML = rows.map(r => `<div class="row">${[...r].map(c => cell(c, c)).join("")}</div>`).join("") + `<div class="row">${cell(" ", "space", "space")}</div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Tab" || e.key === "Escape") { e.preventDefault(); return newTest(); }
+  if (S && S.done) { if (e.key === "Enter" || e.key === " ") e.preventDefault(); if (e.key === "Enter") newTest(); return; }
+  if (e.key === "Backspace") { e.preventDefault(); return back(); }
+  if (e.key.length === 1) { e.preventDefault(); press(e.key); }
+});
+$("cap").addEventListener("input", e => { for (const ch of e.target.value) press(ch); e.target.value = ""; }); // phones
+$("box").addEventListener("click", () => $("cap").focus({ preventScroll: true }));
+$("modes").addEventListener("click", e => {
+  const b = e.target.closest(".pill"); if (!b) return;
+  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p === b));
+  cfg = { kind: b.dataset.kind, n: +b.dataset.n }; newTest();
+});
+$("again").onclick = newTest;
+$("copy").onclick = () => {
+  if (!last) return;
+  const txt = `Typing Tester v2: ${Math.round(last.wpm)} WPM at ${last.acc.toFixed(1)}% accuracy (${last.mode})`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => $("copy").textContent = "Copied!").catch(() => $("copy").textContent = txt);
+};
+$("wipe").onclick = () => { if (confirm("Delete all saved results on this device?")) { localStorage.removeItem("tt2_history"); localStorage.removeItem("tt2_keys"); renderProgress(); } };
+window.addEventListener("resize", renderProgress);
+
+renderProgress(); newTest();
+</script>
+</body>
+</html>
