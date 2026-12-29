@@ -8,7 +8,7 @@ A fast, clean typing test with live WPM and accuracy, a per-key error breakdown 
 
 ![Demo](docs/demo.gif)
 
-**Try it in your browser:** `<LIVE_URL>` &nbsp;|&nbsp; **Windows download:** see [Releases](../../releases)
+**Try it in your browser:** `https://typing.kelechiede.dev` &nbsp;|&nbsp; **Windows download:** see [Releases](../../releases)
 
 It started as a 2023 coursework project at OsloMet. This v2 is a ground-up rewrite: the typing logic was separated from the GUI, the metrics were corrected and the whole thing is now tested.
 
