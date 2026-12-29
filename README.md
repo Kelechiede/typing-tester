@@ -102,7 +102,9 @@ pip install pyinstaller
 pyinstaller --onefile --windowed --name TypingTester --add-data "typingtester/data;typingtester/data" run_app.py
 ```
 
-The result is `dist/TypingTester.exe`. On macOS or Linux, use `:` instead of `;` in `--add-data`.
+Releases are built automatically: pushing a tag such as `v2.0.0` makes GitHub Actions run the tests, build `TypingTester.exe` and attach it to a release.
+
+Building by hand gives `dist/TypingTester.exe`. On macOS or Linux, use `:` instead of `;` in `--add-data`.
 
 ## Project layout
 
