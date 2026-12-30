@@ -500,6 +500,7 @@ const modeLabel = () => cfg.kind === "weak" && !(S && S.practice) ? cfg.n + "-wo
 function finish() {
   if (!S || S.done) return;
   S.done = true; clearInterval(timer); clearGhost();
+  $("ghoststat").textContent = "";
   const typed = S.typed.join(""), dur = elapsed();
   if (!typed.length) return newTest();
   const wpm = netWpm(typed, S.target, dur), acc = accuracyOf(typed, S.target), pts = pointsOf(wpm, acc);
@@ -518,6 +519,7 @@ function finish() {
       const d = store.get("tt2_daily", {}), key = dayKey(); dailyFirst = !d[key];
       d[key] = Math.max(d[key] || 0, wpm); store.set("tt2_daily", d);
       const si = streakInfo(); extra = si.streak + "-day streak";
+      $("focus").textContent = "Daily challenge for " + key + " complete. Streak: " + si.streak + (si.streak === 1 ? " day." : " days.") + " Come back tomorrow to keep it going.";
       dmsg = dailyFirst ? "Daily challenge complete! Streak: " + si.streak + (si.streak === 1 ? " day." : " days.")
         : "Daily challenge: today's best is " + Math.round(d[key]) + " WPM. Streak: " + si.streak + (si.streak === 1 ? " day." : " days.");
     }
