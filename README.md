@@ -18,6 +18,8 @@ It started as a 2023 coursework project at OsloMet. This v2 is a ground-up rewri
 - **Live feedback:** correct letters turn green, mistakes turn red, and WPM, accuracy, a timer and a progress bar update as you type.
 - **Honest metrics:** net WPM, character-level accuracy (always 0 to 100) and a points and level system that does not run away.
 - **Insight, not just a score:** a WPM-over-time curve for every test, a trend across your last tests and a **per-key error ranking** that shows which keys slow you down.
+- **Practise your weak keys:** a mode that builds words around the letters you miss most.
+- **Share and personalise (web):** save your result as an image, and pick a Light, Terminal or High-contrast theme.
 - **Accounts and leaderboard (desktop):** bcrypt-hashed passwords in SQLite and a best-result-per-player ranking.
 - **Private by design (web):** results live in your browser's `localStorage`. Nothing is uploaded.
 - **Pasted or scripted input is rejected:** results above 300 WPM are not saved.
