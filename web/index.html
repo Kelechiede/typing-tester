@@ -5,18 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typing Tester v2 &mdash; test your speed and accuracy</title>
 <meta name="description" content="A fast, clean typing test with live WPM, accuracy, a speed trend and a per-key error heatmap. Runs in your browser; your data never leaves your device.">
-<meta property="og:title" content="Typing Tester v2">
-<meta property="og:description" content="Live WPM, accuracy, a speed trend and a per-key error heatmap. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="typing.tester">
+<meta property="og:url" content="https://typing.kelechiede.dev/">
+<meta property="og:title" content="Typing Tester v2 &mdash; see which keys slow you down">
+<meta property="og:description" content="A 15-second typing test with live WPM, a speed trend and a per-key error heatmap. Free, open source, and nothing leaves your device.">
+<meta property="og:image" content="https://typing.kelechiede.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Typing Tester v2: results card with WPM, accuracy and a keyboard error heatmap">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Typing Tester v2 &mdash; see which keys slow you down">
+<meta name="twitter:description" content="A 15-second typing test with a per-key error heatmap. Free and open source.">
+<meta name="twitter:image" content="https://typing.kelechiede.dev/og.png">
+<meta name="theme-color" content="#0f1419">
+<link rel="canonical" href="https://typing.kelechiede.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1419'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%234cc9f0'%3Et.%3C/text%3E%3C/svg%3E">
+<script>try{var t=JSON.parse(localStorage.getItem("tt2_theme"));if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--bg:#0f1419;--panel:#18202a;--hi:#223041;--text:#e6edf3;--dim:#6b7785;--good:#3ddc97;--bad:#ff5d73;--badbg:#4a1d28;--accent:#4cc9f0;--warn:#ffb454;
---mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace;--ui:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+--mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace;--ui:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;--keyoff:#2a3340;--onaccent:#06202b}
+[data-theme=light]{--bg:#f4f6f9;--panel:#ffffff;--hi:#e3e8ef;--text:#18222e;--dim:#66717f;--good:#0e9a68;--bad:#d42f48;--badbg:#fbdadf;--accent:#0a7ea4;--warn:#c26a00;--keyoff:#dde3ea;--onaccent:#ffffff}
+[data-theme=terminal]{--bg:#050a05;--panel:#0b150b;--hi:#163016;--text:#a7ffa7;--dim:#4f8f4f;--good:#39ff14;--bad:#ff5252;--badbg:#3b1212;--accent:#39ff14;--warn:#e5ff4d;--keyoff:#122512;--onaccent:#031203;--ui:var(--mono)}
+[data-theme=contrast]{--bg:#000;--panel:#0a0a0a;--hi:#2b2b2b;--text:#fff;--dim:#c4c4c4;--good:#00ff9c;--bad:#ff7070;--badbg:#5c0000;--accent:#ffe600;--warn:#ffb000;--keyoff:#303030;--onaccent:#000}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);min-height:100vh}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:28px 22px 60px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .logo{font-size:22px;font-weight:800;letter-spacing:-.02em}.logo span{color:var(--accent)}
-nav a{margin-left:18px;font-size:14px;color:var(--dim)}
+nav a,nav button{margin-left:18px;font-size:14px;color:var(--dim)}
+nav button{background:none;border:0;padding:0;cursor:pointer;font-family:var(--ui)}nav button:hover{color:var(--text)}
+#focus{display:none;text-align:center;color:var(--warn);font-size:14px;font-weight:600;margin:12px 0 0}
 .modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .pill{background:var(--panel);color:var(--dim);border:1px solid transparent;border-radius:999px;padding:8px 16px;font:600 13px var(--ui);cursor:pointer}
 .pill:hover{color:var(--text)}.pill.on{background:var(--hi);color:var(--accent);border-color:var(--accent)}
@@ -44,7 +64,7 @@ kbd{background:var(--hi);border-radius:5px;padding:2px 7px;font:12px var(--mono)
 canvas{width:100%;display:block}
 .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{background:var(--hi);color:var(--text);border:0;border-radius:8px;padding:11px 22px;font:700 14px var(--ui);cursor:pointer}
-.btn.primary{background:var(--accent);color:#06202b}.btn:hover{filter:brightness(1.12)}
+.btn.primary{background:var(--accent);color:var(--onaccent)}.btn:hover{filter:brightness(1.12)}
 section.prog{margin-top:44px}
 section.prog h2{font-size:20px;margin:0 0 14px}
 h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 0 8px}
@@ -64,7 +84,7 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
 <div class="wrap">
   <header>
     <div class="logo">typing<span>.</span>tester <span style="font-size:13px;color:var(--dim);font-weight:600">v2</span></div>
-    <nav><a href="#progress">My progress</a><a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">GitHub</a></nav>
+    <nav><button id="theme" title="Change colour theme">Theme: Dark</button><a href="#progress">My progress</a><a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">GitHub</a></nav>
   </header>
 
   <div class="modes" id="modes">
@@ -72,12 +92,14 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
     <button class="pill on" data-kind="time" data-n="30">30s</button>
     <button class="pill" data-kind="time" data-n="60">60s</button>
     <button class="pill" data-kind="words" data-n="25">25 words</button>
+    <button class="pill" data-kind="weak" data-n="25" title="Practise the keys you miss most">Weak keys</button>
     <span class="spacer"></span>
     <div id="clock">30</div>
   </div>
   <div class="bar"><div id="fill"></div></div>
 
   <div id="box" tabindex="0" aria-label="Typing area. Start typing to begin."><div id="words"></div></div>
+  <div id="focus"></div>
   <div id="hint">Start typing to begin &middot; <kbd>Tab</kbd> or <kbd>Esc</kbd> restarts &middot; <kbd>Backspace</kbd> fixes a mistake</div>
   <input id="cap" class="sr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
 
@@ -98,7 +120,7 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
     <div style="color:var(--dim);font-size:14px" id="rmeta"></div>
     <h3>Speed during the test (WPM)</h3>
     <canvas id="spark" height="120"></canvas>
-    <div class="btns"><button class="btn primary" id="again">Try again <kbd style="margin-left:6px;background:rgba(0,0,0,.18);color:#06202b">Tab</kbd></button><button class="btn" id="copy">Copy result</button></div>
+    <div class="btns"><button class="btn primary" id="again">Try again <kbd style="margin-left:6px;background:rgba(0,0,0,.18);color:#06202b">Tab</kbd></button><button class="btn" id="copy">Copy result</button><button class="btn" id="share">Save image</button></div>
   </div>
 
   <section class="prog" id="progress">
@@ -243,6 +265,28 @@ function buildPassage(minChars) {
 }
 const buildWords = n => buildPassage(n * 8).split(" ").slice(0, n).join(" ");
 
+/* weak-key practice: words rich in the letters you miss most */
+function weakKeys() {
+  const ks = keyStats();
+  return Object.entries(ks)
+    .filter(([k, [a, e]]) => /^[a-z]$/.test(k) && a >= 8 && e > 0)
+    .map(([k, [a, e]]) => ({ k, rate: e / a, e }))
+    .sort((x, y) => y.rate - x.rate || y.e - x.e)
+    .slice(0, 3).map(x => x.k);
+}
+function buildWeakWords(n, keys) {
+  const pool = [...new Set((SENTENCES.join(" ").toLowerCase().match(/[a-z]+/g) || []).filter(w => w.length >= 3 && w.length <= 10))];
+  const scored = pool.map(w => [w, [...w].filter(c => keys.includes(c)).length]).filter(x => x[1] > 0);
+  if (scored.length < 8) return buildWords(n);
+  const total = scored.reduce((s, x) => s + x[1] * x[1], 0), out = [];
+  while (out.length < n) {
+    let r = Math.random() * total, pick = scored[0][0];
+    for (const [w, c] of scored) { r -= c * c; if (r <= 0) { pick = w; break; } }
+    if (pick !== out[out.length - 1]) out.push(pick);
+  }
+  return out.join(" ");
+}
+
 /* ---------- storage ---------- */
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -257,11 +301,23 @@ let cfg = { kind: "time", n: 30 }, S = null, spans = [], topLine = 0, timer = nu
 
 function newTest() {
   clearInterval(timer);
-  const target = cfg.kind === "time" ? buildPassage(cfg.n * 12) : buildWords(cfg.n);
-  S = { target, typed: [], t0: null, done: false, att: {}, err: {}, series: [] };
+  let target, focus = [];
+  if (cfg.kind === "weak") {
+    focus = weakKeys();
+    target = focus.length ? buildWeakWords(cfg.n, focus) : buildWords(cfg.n);
+  } else target = cfg.kind === "time" ? buildPassage(cfg.n * 12) : buildWords(cfg.n);
+  const fl = $("focus");
+  if (cfg.kind === "weak") {
+    fl.style.display = "block";
+    fl.textContent = focus.length
+      ? "Practising your weak keys: " + focus.map(k => k.toUpperCase()).join("  ")
+      : "No weak keys found yet \u2014 take a few normal tests first. Here is a normal passage.";
+  } else fl.style.display = "none";
+  S = { practice: cfg.kind === "weak" && focus.length > 0, target, typed: [], t0: null, done: false, att: {}, err: {}, series: [] };
   const w = $("words"); w.innerHTML = ""; w.style.transform = ""; topLine = 0; spans = [];
   for (const ch of target) { const s = document.createElement("span"); s.textContent = ch; w.appendChild(s); spans.push(s); }
   spans[0].className = "cur";
+  $("copy").textContent = "Copy result"; $("share").textContent = "Save image";
   $("results").style.display = "none"; $("live").style.display = "flex"; $("hint").style.display = "block";
   $("fill").style.width = "0"; $("clock").textContent = cfg.kind === "time" ? cfg.n : "0";
   $("lwpm").textContent = "\u2013"; $("lacc").textContent = "\u2013";
@@ -316,52 +372,54 @@ function finish() {
   const plausible = wpm <= MAX_REALISTIC_WPM;  // pasted or scripted input is not saved
   const hist = history(), prevBest = hist.reduce((m, h) => Math.max(m, h.wpm), 0);
   if (plausible) {
-    hist.push({ t: Date.now(), mode: cfg.kind + "-" + cfg.n, wpm, acc, pts, dur: Math.round(dur) });
-    store.set("tt2_history", hist.slice(-300));
+    if (!S.practice) { hist.push({ t: Date.now(), mode: cfg.kind + "-" + cfg.n, wpm, acc, pts, dur: Math.round(dur) }); store.set("tt2_history", hist.slice(-300)); }
     const ks = keyStats();
     for (const k in S.att) { const r = ks[k] || [0, 0]; ks[k] = [r[0] + S.att[k], r[1] + (S.err[k] || 0)]; }
     store.set("tt2_keys", ks);
   }
   const total = hist.reduce((s, h) => s + h.pts, 0);
   $("live").style.display = "none"; $("hint").style.display = "none"; $("results").style.display = "block";
-  $("pb").style.display = plausible && wpm > prevBest && hist.length > 1 ? "block" : "none";
+  $("pb").style.display = plausible && !S.practice && wpm > prevBest && hist.length > 1 ? "block" : "none";
   $("rwpm").textContent = Math.round(wpm); $("racc").textContent = acc.toFixed(1) + "%";
   $("rpts").textContent = "+" + pts; $("rlvl").textContent = levelFor(total);
   const ok = correctCount(typed, S.target);
   $("rmeta").textContent = `${ok} correct \u00b7 ${typed.length - ok} errors \u00b7 ` +
     (cfg.kind === "time" ? cfg.n + "s test" : cfg.n + " words in " + Math.round(dur) + "s") +
+    (S.practice ? " \u00b7 practice session: key stats updated, not counted in your history" : "") +
     (plausible ? "" : " \u00b7 NOT SAVED: faster than humanly possible (limit " + MAX_REALISTIC_WPM + " WPM)");
-  draw($("spark"), S.series.length > 1 ? S.series : [], "#3ddc97", "Too short for a speed curve \u2014 try a longer test.");
-  last = { wpm, acc, pts, mode: cfg.kind === "time" ? cfg.n + "s" : cfg.n + " words" };
+  draw($("spark"), S.series.length > 1 ? S.series : [], cssVar("--good"), "Too short for a speed curve \u2014 try a longer test.");
+  last = { wpm, acc, pts, level: levelFor(total), mode: S.practice ? "weak-key practice" : cfg.kind === "time" ? cfg.n + "s" : cfg.n + " words" };
   renderProgress();
   document.activeElement && document.activeElement.blur();  // stray keys must never press a button
 }
 let last = null;
 
 /* ---------- charts ---------- */
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function draw(cv, vals, color, emptyMsg) {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute("height");
   cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
-  g.font = "12px system-ui"; g.fillStyle = "#6b7785";
+  const css = getComputedStyle(document.documentElement), dim = css.getPropertyValue("--dim").trim() || "#6b7785", hi = css.getPropertyValue("--hi").trim() || "#223041";
+  g.font = "12px system-ui"; g.fillStyle = dim;
   if (vals.length < 2) { g.textAlign = "center"; g.fillText(emptyMsg, w / 2, h / 2); return; }
-  const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1, pad = 26;
+  const lo = Math.min(...vals), hiV = Math.max(...vals), span = (hiV - lo) || 1, pad = 26;
   const pt = (v, i) => [pad + (w - 2 * pad) * i / (vals.length - 1), h - pad - (h - 2 * pad) * (v - lo) / span];
-  g.strokeStyle = "#223041"; g.lineWidth = 1; g.beginPath(); g.moveTo(pad, h - pad); g.lineTo(w - pad, h - pad); g.stroke();
+  g.strokeStyle = hi; g.lineWidth = 1; g.beginPath(); g.moveTo(pad, h - pad); g.lineTo(w - pad, h - pad); g.stroke();
   g.strokeStyle = color; g.lineWidth = 3; g.lineJoin = "round"; g.beginPath();
   vals.forEach((v, i) => { const [x, y] = pt(v, i); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   g.fillStyle = color; vals.forEach((v, i) => { const [x, y] = pt(v, i); g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); });
-  g.fillStyle = "#6b7785"; g.textAlign = "left"; g.fillText(Math.round(hi), 4, 14); g.fillText(Math.round(lo), 4, h - 8);
+  g.fillStyle = dim; g.textAlign = "left"; g.fillText(Math.round(hiV), 4, 14); g.fillText(Math.round(lo), 4, h - 8);
 }
 function renderProgress() {
   const h = history(), tests = h.length, best = h.reduce((m, x) => Math.max(m, x.wpm), 0);
   const avg = tests ? h.reduce((s, x) => s + x.acc, 0) / tests : 0, pts = h.reduce((s, x) => s + x.pts, 0);
   const card = (k, v, c) => `<div class="card"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`;
   $("totals").innerHTML = card("Tests", tests, "") + card("Best WPM", Math.round(best), "good") + card("Avg accuracy", avg.toFixed(1) + "%", "acc") + card("Level", levelFor(pts), "warn");
-  draw($("trend"), h.slice(-30).map(x => x.wpm), "#4cc9f0", "Take a few tests to see your trend.");
+  draw($("trend"), h.slice(-30).map(x => x.wpm), cssVar("--accent"), "Take a few tests to see your trend.");
   const ks = keyStats(), rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
   const cell = (k, label, cls) => {
     const [a, e] = ks[k] || [0, 0], rate = a >= 8 ? e / a : null;
-    const bg = rate === null ? "#2a3340" : `rgba(255,93,115,${Math.min(1, 0.12 + rate * 3.5)})`;
+    const bg = rate === null ? "var(--keyoff)" : `rgba(255,93,115,${Math.min(1, 0.12 + rate * 3.5)})`;
     return `<div class="key ${cls || ""}" style="background:${bg}" title="${label}: ${a ? e + " errors in " + a + " tries" : "no data yet"}">${label}${rate !== null ? `<small>${Math.round(rate * 100)}%</small>` : ""}</div>`;
   };
   $("kb").innerHTML = rows.map(r => `<div class="row">${[...r].map(c => cell(c, c)).join("")}</div>`).join("") + `<div class="row">${cell(" ", "space", "space")}</div>`;
@@ -391,7 +449,68 @@ $("copy").onclick = () => {
 $("wipe").onclick = () => { if (confirm("Delete all saved results on this device?")) { localStorage.removeItem("tt2_history"); localStorage.removeItem("tt2_keys"); renderProgress(); } };
 window.addEventListener("resize", renderProgress);
 
-renderProgress(); newTest();
+/* ---------- themes ---------- */
+const THEMES = [["dark", "Dark"], ["light", "Light"], ["terminal", "Terminal"], ["contrast", "High contrast"]];
+function setTheme(name) {
+  const t = THEMES.find(x => x[0] === name) || THEMES[0];
+  if (t[0] === "dark") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t[0]);
+  $("theme").textContent = "Theme: " + t[1];
+  store.set("tt2_theme", t[0] === "dark" ? null : t[0]);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = cssVar("--bg");
+  renderProgress();
+  if (S && S.done) draw($("spark"), S.series.length > 1 ? S.series : [], cssVar("--good"), "Too short for a speed curve.");
+}
+$("theme").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  setTheme(THEMES[(THEMES.findIndex(x => x[0] === cur) + 1) % THEMES.length][0]);
+  $("theme").blur();
+};
+
+/* ---------- share image (1200x630 PNG, drawn on a canvas) ---------- */
+function resultImage(r) {
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, "#0f1419"); grad.addColorStop(1, "#16222f");
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#4cc9f0"; g.fillRect(0, 0, W, 8);
+  g.textBaseline = "alphabetic";
+  g.font = "800 44px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#e6edf3"; g.fillText("typing", 70, 110);
+  const tw = g.measureText("typing").width; g.fillStyle = "#4cc9f0"; g.fillText(".", 70 + tw, 110);
+  const dw = g.measureText(".").width; g.fillStyle = "#e6edf3"; g.fillText("tester", 70 + tw + dw, 110);
+  g.font = "600 26px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText(r.mode + " test", 70, 160);
+  g.font = "800 230px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#3ddc97"; g.fillText(String(Math.round(r.wpm)), 62, 400);
+  const nw = g.measureText(String(Math.round(r.wpm))).width;
+  g.font = "700 46px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText("WPM", 80 + nw, 400);
+  const stat = (label, val, x, col) => {
+    g.font = "700 22px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText(label, x, 480);
+    g.font = "800 62px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = col; g.fillText(val, x, 545);
+  };
+  stat("ACCURACY", r.acc.toFixed(1) + "%", 70, "#4cc9f0");
+  stat("POINTS", "+" + r.pts, 430, "#ffb454");
+  stat("LEVEL", String(r.level), 720, "#e6edf3");
+  g.textAlign = "right"; g.font = "600 28px Consolas,Menlo,monospace"; g.fillStyle = "#4cc9f0"; g.fillText("typing.kelechiede.dev", W - 70, H - 36);
+  g.font = "600 20px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText("Free \u00b7 open source \u00b7 nothing leaves your device", W - 70, 110);
+  return c;
+}
+$("share").onclick = () => {
+  if (!last) return;
+  const btn = $("share"); btn.textContent = "Making image\u2026";
+  resultImage(last).toBlob(async blob => {
+    const file = new File([blob], "typing-result.png", { type: "image/png" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: Math.round(last.wpm) + " WPM at " + last.acc.toFixed(1) + "% accuracy. Try it: https://typing.kelechiede.dev" });
+        btn.textContent = "Shared!"; return;
+      }
+    } catch (e) { if (e && e.name === "AbortError") { btn.textContent = "Save image"; return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "typing-result.png";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    btn.textContent = "Saved!";
+  }, "image/png");
+};
+
+setTheme((document.documentElement.getAttribute("data-theme")) || "dark");
+newTest();
 </script>
 </body>
 </html>
