@@ -20,6 +20,12 @@ It started as a 2023 coursework project at OsloMet. This v2 is a ground-up rewri
 - **Insight, not just a score:** a WPM-over-time curve for every test, a trend across your last tests and a **per-key error ranking** that shows which keys slow you down.
 - **Practise your weak keys:** a mode that builds words around the letters you miss most.
 - **Share and personalise (web):** save your result as an image, and pick a Light, Terminal or High-contrast theme.
+- **Daily challenge and streak**: the same 30-word text for everyone each day, with a streak counter.
+- **Code mode**: type original Python, SQL and JavaScript snippets (practice only).
+- **Ghost racer**: race a replay of your own best run for the same mode.
+- **Custom text, sounds and confetti**: practise your own text, optional typing sounds, a celebration on a personal best.
+- **Installable and accessible**: works offline as an installable app (PWA), checked with automated accessibility scans on all four themes.
+- **Browser tests in CI**: 17 Playwright tests run on every push to the web files.
 - **Accounts and leaderboard (desktop):** bcrypt-hashed passwords in SQLite and a best-result-per-player ranking.
 - **Private by design (web):** results live in your browser's `localStorage`. Nothing is uploaded.
 - **Pasted or scripted input is rejected:** results above 300 WPM are not saved.
