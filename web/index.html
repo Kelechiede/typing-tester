@@ -498,7 +498,7 @@ $("share").onclick = () => {
   resultImage(last).toBlob(async blob => {
     const file = new File([blob], "typing-result.png", { type: "image/png" });
     try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {  // share sheet on phones only; computers download
         await navigator.share({ files: [file], text: Math.round(last.wpm) + " WPM at " + last.acc.toFixed(1) + "% accuracy. Try it: https://typing.kelechiede.dev" });
         btn.textContent = "Shared!"; return;
       }
