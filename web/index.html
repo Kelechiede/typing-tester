@@ -20,12 +20,15 @@
 <meta name="twitter:image" content="https://typing.kelechiede.dev/og.png">
 <meta name="theme-color" content="#0f1419">
 <link rel="canonical" href="https://typing.kelechiede.dev/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1419'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%234cc9f0'%3Et.%3C/text%3E%3C/svg%3E">
 <script>try{var t=JSON.parse(localStorage.getItem("tt2_theme"));if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-:root{--bg:#0f1419;--panel:#18202a;--hi:#223041;--text:#e6edf3;--dim:#6b7785;--good:#3ddc97;--bad:#ff5d73;--badbg:#4a1d28;--accent:#4cc9f0;--warn:#ffb454;
+:root{--bg:#0f1419;--panel:#18202a;--hi:#223041;--text:#e6edf3;--dim:#8794a3;--good:#3ddc97;--bad:#ff5d73;--badbg:#4a1d28;--accent:#4cc9f0;--warn:#ffb454;
 --mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace;--ui:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;--keyoff:#2a3340;--onaccent:#06202b}
-[data-theme=light]{--bg:#f4f6f9;--panel:#ffffff;--hi:#e3e8ef;--text:#18222e;--dim:#66717f;--good:#0e9a68;--bad:#d42f48;--badbg:#fbdadf;--accent:#0a7ea4;--warn:#c26a00;--keyoff:#dde3ea;--onaccent:#ffffff}
+[data-theme=light]{--bg:#f4f6f9;--panel:#ffffff;--hi:#e3e8ef;--text:#18222e;--dim:#5b6673;--good:#0a7a53;--bad:#d42f48;--badbg:#fbdadf;--accent:#07688a;--warn:#9c5200;--keyoff:#dde3ea;--onaccent:#ffffff}
 [data-theme=terminal]{--bg:#050a05;--panel:#0b150b;--hi:#163016;--text:#a7ffa7;--dim:#4f8f4f;--good:#39ff14;--bad:#ff5252;--badbg:#3b1212;--accent:#39ff14;--warn:#e5ff4d;--keyoff:#122512;--onaccent:#031203;--ui:var(--mono)}
 [data-theme=contrast]{--bg:#000;--panel:#0a0a0a;--hi:#2b2b2b;--text:#fff;--dim:#c4c4c4;--good:#00ff9c;--bad:#ff7070;--badbg:#5c0000;--accent:#ffe600;--warn:#ffb000;--keyoff:#303030;--onaccent:#000}
 *{box-sizing:border-box}
@@ -78,29 +81,59 @@ h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)
 .empty{color:var(--dim);font-size:14px;text-align:center;padding:30px 0}
 footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-height:1.7}
 .sr{position:absolute;left:-9999px}
+.logo{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#box:focus-visible,#box:focus{outline:none}
+#words span[data-g]{box-shadow:inset 0 -3px 0 var(--warn);border-radius:3px}
+#box.code{font-size:19px}
+#words.code{white-space:pre-wrap}
+#ghoststat{min-height:20px;margin:-8px 0 10px;font-size:13px;color:var(--warn)}
+#custombox{display:none;margin-bottom:14px}
+#custombox textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--hi);border-radius:8px;padding:10px 12px;font:15px/1.5 var(--mono);resize:vertical;margin-top:6px}
+#customerr{color:var(--bad);font-size:13px;margin-left:8px;align-self:center}
+#dmsg{display:none;color:var(--good);font-weight:800;font-size:16px;margin-bottom:10px}
+#confetti{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+#pb.show{animation:pop .6s ease both}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+#totals{grid-template-columns:repeat(5,1fr)}
+@media(max-width:700px){#totals{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){#words,#fill{transition:none}#pb.show{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">typing<span>.</span>tester <span style="font-size:13px;color:var(--dim);font-weight:600">v2</span></div>
-    <nav><button id="theme" title="Change colour theme">Theme: Dark</button><a href="#progress">My progress</a><a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">GitHub</a></nav>
+    <h1 class="logo">typing<span>.</span>tester <span style="font-size:13px;color:var(--dim);font-weight:600">v2</span></h1>
+    <nav aria-label="Site"><button id="install" hidden>Install app</button><button id="sound" aria-pressed="false" title="Typing sounds">Sound: off</button><button id="theme" title="Change colour theme">Theme: Dark</button><a href="#progress">My progress</a><a href="https://github.com/Kelechiede/typing-tester" target="_blank" rel="noopener">GitHub</a></nav>
   </header>
+  <main>
 
-  <div class="modes" id="modes">
+  <div class="modes" id="modes" role="group" aria-label="Test mode">
     <button class="pill" data-kind="time" data-n="15">15s</button>
     <button class="pill on" data-kind="time" data-n="30">30s</button>
     <button class="pill" data-kind="time" data-n="60">60s</button>
     <button class="pill" data-kind="words" data-n="25">25 words</button>
+    <button class="pill" id="dailypill" data-kind="daily" data-n="30" title="The same text for everyone today. Keep a streak.">Daily</button>
+    <button class="pill" data-kind="code" data-n="3" title="Type real Python, SQL and JavaScript">Code</button>
     <button class="pill" data-kind="weak" data-n="25" title="Practise the keys you miss most">Weak keys</button>
+    <button class="pill" data-kind="custom" data-n="0" title="Type your own text">Custom</button>
+    <button class="pill" id="ghostbtn" aria-pressed="false" title="Race a replay of your best run for this mode">Ghost: off</button>
     <span class="spacer"></span>
     <div id="clock">30</div>
   </div>
+  <div class="card" id="custombox">
+    <label for="customtext" class="k">Paste or type your own text (10 to 600 characters)</label>
+    <textarea id="customtext" rows="3" maxlength="2000" spellcheck="false"></textarea>
+    <div class="btns" style="margin-top:10px"><button class="btn primary" id="customgo">Start typing this</button><span id="customerr" role="alert"></span></div>
+  </div>
   <div class="bar"><div id="fill"></div></div>
+  <div id="ghoststat"></div>
 
-  <div id="box" tabindex="0" aria-label="Typing area. Start typing to begin."><div id="words"></div></div>
+  <div id="box" role="group" tabindex="0" aria-label="Typing area. Start typing to begin." aria-describedby="hint"><div id="words"></div></div>
   <div id="focus"></div>
   <div id="hint">Start typing to begin &middot; <kbd>Tab</kbd> or <kbd>Esc</kbd> restarts &middot; <kbd>Backspace</kbd> fixes a mistake</div>
+  <div id="announce" class="sr" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
   <input id="cap" class="sr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
 
   <div class="live" id="live">
@@ -108,8 +141,9 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
     <div><div class="k">Accuracy</div><div class="v acc" id="lacc">&ndash;</div></div>
   </div>
 
-  <div id="results" class="card">
+  <div id="results" class="card" role="region" aria-label="Test results">
     <div id="pb">New personal best!</div>
+    <div id="dmsg"></div>
     <h2>Results</h2>
     <div class="grid" style="margin:12px 0">
       <div class="card" style="background:var(--bg)"><div class="k">WPM</div><div class="v good" id="rwpm"></div></div>
@@ -119,7 +153,7 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
     </div>
     <div style="color:var(--dim);font-size:14px" id="rmeta"></div>
     <h3>Speed during the test (WPM)</h3>
-    <canvas id="spark" height="120"></canvas>
+    <canvas id="spark" height="120" data-label="Speed during the test"></canvas>
     <div class="btns"><button class="btn primary" id="again">Try again <kbd style="margin-left:6px;background:rgba(0,0,0,.18);color:#06202b">Tab</kbd></button><button class="btn" id="copy">Copy result</button><button class="btn" id="share">Save image</button></div>
   </div>
 
@@ -127,12 +161,14 @@ footer{margin-top:48px;color:var(--dim);font-size:13px;text-align:center;line-he
     <h2>Your progress</h2>
     <div class="grid" id="totals"></div>
     <h3>WPM over your last tests</h3>
-    <div class="card"><canvas id="trend" height="150"></canvas></div>
+    <div class="card"><canvas id="trend" height="150" data-label="WPM over your last tests"></canvas></div>
     <h3>Which keys cost you the most</h3>
-    <div class="card kb" id="kb"></div>
+    <div class="card kb" id="kb" role="img" aria-label="Keyboard heatmap"></div>
     <div class="legend">fewer errors <i></i> more errors &nbsp;&middot;&nbsp; grey = not enough data yet</div>
     <div class="btns" style="justify-content:center"><button class="btn" id="wipe">Clear my data</button></div>
   </section>
+
+  </main>
 
   <footer>
     Everything runs in your browser. Results are saved only on this device (localStorage).<br>
@@ -295,33 +331,128 @@ const store = {
 const history = () => store.get("tt2_history", []);
 const keyStats = () => store.get("tt2_keys", {});
 
+/* ---------- daily challenge, code snippets, custom text ---------- */
+const CODE = [["Python", "def moving_average(values, size):\n  out = []\n  for i in range(len(values) - size + 1):\n    out.append(sum(values[i:i + size]) / size)\n  return out"], ["Python", "counts = {}\nwith open(\"log.txt\") as f:\n  for line in f:\n    word = line.split()[0]\n    counts[word] = counts.get(word, 0) + 1"], ["Python", "class Stack:\n  def __init__(self):\n    self.items = []\n  def push(self, x):\n    self.items.append(x)"], ["Python", "squares = {n: n * n for n in range(1, 6)}\nprint(squares[3])"], ["SQL", "SELECT region, COUNT(*) AS orders, SUM(total) AS revenue\nFROM sales\nWHERE sold_at >= '2026-01-01'\nGROUP BY region\nORDER BY revenue DESC;"], ["SQL", "CREATE INDEX idx_orders_customer\nON orders (customer_id, created_at);"], ["SQL", "UPDATE accounts\nSET balance = balance - 50\nWHERE id = 7 AND balance >= 50;"], ["SQL", "SELECT name, email\nFROM users\nWHERE last_login IS NULL;"], ["JavaScript", "const total = items\n  .filter(item => item.qty > 0)\n  .reduce((sum, item) => sum + item.price * item.qty, 0);"], ["JavaScript", "async function loadUser(id) {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) throw new Error(\"not found\");\n  return res.json();\n}"], ["JavaScript", "const unique = [...new Set(words)].sort();\nconsole.log(unique.length, \"unique words\");"], ["JavaScript", "saveButton.addEventListener(\"click\", () => {\n  localStorage.setItem(\"draft\", editor.value);\n});"]];
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = (d = new Date()) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dailyText(key) {   // same text for everyone on the same calendar date
+  let h = 2166136261; for (const c of key) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = mulberry32(h >>> 0), pool = SENTENCES.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const out = []; let n = 0;
+  for (const s of pool) { if (n >= 30) break; out.push(s); n += s.split(" ").length; }
+  return out.join(" ").split(" ").slice(0, 30).join(" ");
+}
+function streakInfo() {
+  const d = store.get("tt2_daily", {}), day = new Date(), today = dayKey(day);
+  if (!d[today]) day.setDate(day.getDate() - 1);   // today not done yet: the streak still stands until midnight
+  let s = 0; while (d[dayKey(day)]) { s++; day.setDate(day.getDate() - 1); }
+  return { streak: s, doneToday: !!d[today], best: d[today] || 0 };
+}
+const customText = () => store.get("tt2_custom", "");
+const cleanCustom = s => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...")
+  .replace(/[^\x20-\x7e\u00a0-\u00ff\s]/g, "").replace(/\s+/g, " ").trim().slice(0, 600);
+
+/* ---------- sounds and celebration ---------- */
+let actx = null;
+const soundOn = () => store.get("tt2_sound", false) === true;
+function tone(freq, dur, type = "sine", vol = 0.05, when = 0) {
+  if (!soundOn()) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) { /* sound is optional */ }
+}
+const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, "triangle", 0.07, i * 0.11));
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("confetti"), w = cv.width = innerWidth, h = cv.height = innerHeight, g = cv.getContext("2d");
+  const cols = ["#3ddc97", "#4cc9f0", "#ffb454", "#ff5d73", "#e6edf3"];
+  const ps = Array.from({ length: 140 }, () => ({ x: w / 2 + (Math.random() - 0.5) * w * 0.3, y: h * 0.35, vx: (Math.random() - 0.5) * 12,
+    vy: -Math.random() * 13 - 4, s: 4 + Math.random() * 6, c: cols[Math.random() * cols.length | 0], r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 }));
+  const t0 = performance.now();
+  (function frame(now) {
+    const t = (now - t0) / 1000; g.clearRect(0, 0, w, h);
+    for (const p of ps) { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r);
+      g.fillStyle = p.c; g.globalAlpha = Math.max(0, 1 - t / 2.6); g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); g.restore(); }
+    if (t < 2.6) requestAnimationFrame(frame); else g.clearRect(0, 0, w, h);
+  })(t0);
+}
+
+/* ---------- ghost: replay of your best run for the same mode ---------- */
+const ghostOn = () => store.get("tt2_ghost_on", false) === true;
+const ghostKey = () => ["time", "words", "daily", "code"].includes(cfg.kind) ? cfg.kind + "-" + cfg.n : null;
+const ghostFor = () => { const k = ghostKey(); return k ? (store.get("tt2_ghosts", {})[k] || null) : null; };
+let ghostMark = -1;
+function clearGhost() { if (ghostMark >= 0 && spans[ghostMark]) delete spans[ghostMark].dataset.g; ghostMark = -1; }
+function paintGhostBtn() { const b = $("ghostbtn"); b.setAttribute("aria-pressed", ghostOn()); b.textContent = "Ghost: " + (ghostOn() ? (ghostFor() ? "on" : "no best yet") : "off"); }
+function paintGhost() {
+  if (!S || !S.ghost || !S.t0 || S.done) return clearGhost();
+  const ms = performance.now() - S.t0, tm = S.ghost.times; let p = 0;
+  while (p < tm.length && tm[p] <= ms) p++;
+  const idx = Math.min(p, spans.length - 1);
+  if (idx !== ghostMark) { clearGhost(); spans[idx].dataset.g = "1"; ghostMark = idx; }
+  const d = S.typed.length - p;
+  $("ghoststat").textContent = "Ghost (your best, " + Math.round(S.ghost.wpm) + " WPM): " + (d > 0 ? "you are " + d + " characters ahead" : d < 0 ? "the ghost is " + (-d) + " characters ahead" : "neck and neck");
+}
+function saveGhost(wpm, completed) {
+  const k = ghostKey(); if (!k || (cfg.kind !== "time" && !completed)) return;
+  const all = store.get("tt2_ghosts", {}), cur = all[k];
+  if (!cur || wpm > cur.wpm) { all[k] = { wpm, times: S.times.slice(0, S.typed.length) }; store.set("tt2_ghosts", all); }
+}
+
 /* ---------- state ---------- */
 const $ = id => document.getElementById(id);
 let cfg = { kind: "time", n: 30 }, S = null, spans = [], topLine = 0, timer = null;
 
 function newTest() {
   clearInterval(timer);
-  let target, focus = [];
-  if (cfg.kind === "weak") {
+  const k = cfg.kind; let target, focus = [], note = "";
+  if (k === "weak") {
     focus = weakKeys();
     target = focus.length ? buildWeakWords(cfg.n, focus) : buildWords(cfg.n);
-  } else target = cfg.kind === "time" ? buildPassage(cfg.n * 12) : buildWords(cfg.n);
-  const fl = $("focus");
-  if (cfg.kind === "weak") {
-    fl.style.display = "block";
-    fl.textContent = focus.length
-      ? "Practising your weak keys: " + focus.map(k => k.toUpperCase()).join("  ")
+    note = focus.length ? "Practising your weak keys: " + focus.map(x => x.toUpperCase()).join("  ")
       : "No weak keys found yet \u2014 take a few normal tests first. Here is a normal passage.";
-  } else fl.style.display = "none";
-  S = { practice: cfg.kind === "weak" && focus.length > 0, target, typed: [], t0: null, done: false, att: {}, err: {}, series: [] };
-  const w = $("words"); w.innerHTML = ""; w.style.transform = ""; topLine = 0; spans = [];
-  for (const ch of target) { const s = document.createElement("span"); s.textContent = ch; w.appendChild(s); spans.push(s); }
+  } else if (k === "daily") {
+    target = dailyText(dayKey());
+    const si = streakInfo();
+    note = "Daily challenge for " + dayKey() + ": everyone gets the same text today. Streak: " + si.streak + (si.streak === 1 ? " day" : " days") + "." +
+      (si.doneToday ? " Today's best: " + Math.round(si.best) + " WPM." : " Finish the text to keep your streak.");
+  } else if (k === "code") {
+    const pick = shuffle(CODE).slice(0, 3);
+    target = pick.map(x => x[1]).join("\n");
+    note = "Code mode (" + [...new Set(pick.map(x => x[0]))].join(", ") + "). Press Enter for a new line; type the indentation yourself. Practice only: not saved to your history.";
+  } else if (k === "custom") {
+    const c = customText();
+    target = c || buildWords(25);
+    note = c ? "Your own text. Practice only: not saved to your history." : "Paste your text above and press Start. Here is a normal passage meanwhile.";
+  } else target = k === "time" ? buildPassage(cfg.n * 12) : buildWords(cfg.n);
+  const fl = $("focus"); fl.style.display = note ? "block" : "none"; fl.textContent = note;
+  const gh = ghostOn() ? ghostFor() : null;
+  S = { practice: (k === "weak" && focus.length > 0) || k === "code" || k === "custom", stats: k !== "code" && k !== "custom",
+        target, typed: [], times: [], t0: null, done: false, att: {}, err: {}, series: [], ghost: gh };
+  $("box").classList.toggle("code", k === "code"); $("words").classList.toggle("code", k === "code");
+  $("ghoststat").textContent = gh ? "Ghost on: racing your best run for this mode (" + Math.round(gh.wpm) + " WPM). It starts when you do."
+    : ghostOn() ? (ghostKey() ? "Ghost is on, but there is no saved best run for this mode yet. Finish a test and it will appear next time." : "The ghost is not available in this mode.") : "";
+  paintGhostBtn();
+  const w = $("words"); w.innerHTML = ""; w.style.transform = ""; topLine = 0; spans = []; ghostMark = -1;
+  for (const ch of target) {
+    const s = document.createElement("span");
+    if (ch === "\n") { s.textContent = "\u21b5"; w.appendChild(s); w.appendChild(document.createTextNode("\n")); }
+    else { s.textContent = ch; w.appendChild(s); }
+    spans.push(s);
+  }
   spans[0].className = "cur";
   $("copy").textContent = "Copy result"; $("share").textContent = "Save image";
   $("results").style.display = "none"; $("live").style.display = "flex"; $("hint").style.display = "block";
-  $("fill").style.width = "0"; $("clock").textContent = cfg.kind === "time" ? cfg.n : "0";
+  $("fill").style.width = "0"; $("clock").textContent = k === "time" ? cfg.n : "0";
   $("lwpm").textContent = "\u2013"; $("lacc").textContent = "\u2013";
-  $("box").focus({ preventScroll: true });
+  if (document.activeElement !== $("customtext")) $("box").focus({ preventScroll: true });
 }
 const elapsed = () => {
   if (!S.t0) return 0;
@@ -349,8 +480,9 @@ function press(ch) {
   const exp = S.target[i];
   S.att[exp] = (S.att[exp] || 0) + 1;
   if (ch !== exp) S.err[exp] = (S.err[exp] || 0) + 1;
-  S.typed.push(ch);
+  S.typed.push(ch); S.times[i] = Math.round(performance.now() - S.t0);
   spans[i].className = ch === exp ? "ok" : "bad";
+  if (ch === exp) tone(700, 0.03, "triangle", 0.03); else tone(170, 0.09, "sawtooth", 0.04);
   if (i + 1 < spans.length) spans[i + 1].className = "cur";
   const sec = Math.floor(elapsed()); if (sec > S.series.length) S.series.push(netWpm(S.typed.join(""), S.target, elapsed()));
   scrollToCursor(); paintLive();
@@ -359,37 +491,55 @@ function press(ch) {
 function back() {
   if (!S || S.done || !S.typed.length) return;
   if (S.typed.length < spans.length) spans[S.typed.length].className = "";
-  S.typed.pop(); spans[S.typed.length].className = "cur"; scrollToCursor(); paintLive();
+  S.typed.pop(); S.times.length = S.typed.length; spans[S.typed.length].className = "cur"; scrollToCursor(); paintLive();
 }
-function tick() { if (S && !S.done) { paintLive(); if (cfg.kind === "time" && elapsed() >= cfg.n) finish(); } }
+function tick() { if (S && !S.done) { paintLive(); paintGhost(); if (cfg.kind === "time" && elapsed() >= cfg.n) finish(); } }
 
+const modeLabel = () => cfg.kind === "weak" && !(S && S.practice) ? cfg.n + "-word test"
+  : ({ time: cfg.n + "s test", words: cfg.n + "-word test", weak: "weak-key practice", daily: "daily challenge", code: "code test", custom: "custom text" })[cfg.kind];
 function finish() {
   if (!S || S.done) return;
-  S.done = true; clearInterval(timer);
+  S.done = true; clearInterval(timer); clearGhost();
   const typed = S.typed.join(""), dur = elapsed();
   if (!typed.length) return newTest();
   const wpm = netWpm(typed, S.target, dur), acc = accuracyOf(typed, S.target), pts = pointsOf(wpm, acc);
   const plausible = wpm <= MAX_REALISTIC_WPM;  // pasted or scripted input is not saved
+  const completed = S.typed.length >= S.target.length;
   const hist = history(), prevBest = hist.reduce((m, h) => Math.max(m, h.wpm), 0);
+  let dmsg = "", dailyFirst = false, extra = "";
   if (plausible) {
     if (!S.practice) { hist.push({ t: Date.now(), mode: cfg.kind + "-" + cfg.n, wpm, acc, pts, dur: Math.round(dur) }); store.set("tt2_history", hist.slice(-300)); }
-    const ks = keyStats();
-    for (const k in S.att) { const r = ks[k] || [0, 0]; ks[k] = [r[0] + S.att[k], r[1] + (S.err[k] || 0)]; }
-    store.set("tt2_keys", ks);
+    if (S.stats) {
+      const ks = keyStats();
+      for (const k in S.att) { const r = ks[k] || [0, 0]; ks[k] = [r[0] + S.att[k], r[1] + (S.err[k] || 0)]; }
+      store.set("tt2_keys", ks);
+    }
+    if (cfg.kind === "daily" && completed) {
+      const d = store.get("tt2_daily", {}), key = dayKey(); dailyFirst = !d[key];
+      d[key] = Math.max(d[key] || 0, wpm); store.set("tt2_daily", d);
+      const si = streakInfo(); extra = si.streak + "-day streak";
+      dmsg = dailyFirst ? "Daily challenge complete! Streak: " + si.streak + (si.streak === 1 ? " day." : " days.")
+        : "Daily challenge: today's best is " + Math.round(d[key]) + " WPM. Streak: " + si.streak + (si.streak === 1 ? " day." : " days.");
+    }
+    saveGhost(wpm, completed);
   }
-  const total = hist.reduce((s, h) => s + h.pts, 0);
+  const total = hist.reduce((s, h) => s + h.pts, 0), isPB = plausible && !S.practice && wpm > prevBest && hist.length > 1;
   $("live").style.display = "none"; $("hint").style.display = "none"; $("results").style.display = "block";
-  $("pb").style.display = plausible && !S.practice && wpm > prevBest && hist.length > 1 ? "block" : "none";
+  const pb = $("pb"); pb.style.display = isPB ? "block" : "none"; pb.classList.remove("show"); if (isPB) { void pb.offsetWidth; pb.classList.add("show"); }
+  const dm = $("dmsg"); dm.style.display = dmsg ? "block" : "none"; dm.textContent = dmsg;
   $("rwpm").textContent = Math.round(wpm); $("racc").textContent = acc.toFixed(1) + "%";
   $("rpts").textContent = "+" + pts; $("rlvl").textContent = levelFor(total);
   const ok = correctCount(typed, S.target);
   $("rmeta").textContent = `${ok} correct \u00b7 ${typed.length - ok} errors \u00b7 ` +
-    (cfg.kind === "time" ? cfg.n + "s test" : cfg.n + " words in " + Math.round(dur) + "s") +
-    (S.practice ? " \u00b7 practice session: key stats updated, not counted in your history" : "") +
+    (cfg.kind === "time" ? cfg.n + "s test" : modeLabel() + " in " + Math.round(dur) + "s") +
+    (S.practice ? " \u00b7 practice session: " + (S.stats ? "key stats updated, " : "") + "not counted in your history" : "") +
     (plausible ? "" : " \u00b7 NOT SAVED: faster than humanly possible (limit " + MAX_REALISTIC_WPM + " WPM)");
   draw($("spark"), S.series.length > 1 ? S.series : [], cssVar("--good"), "Too short for a speed curve \u2014 try a longer test.");
-  last = { wpm, acc, pts, level: levelFor(total), mode: S.practice ? "weak-key practice" : cfg.kind === "time" ? cfg.n + "s" : cfg.n + " words" };
+  last = { wpm, acc, pts, level: levelFor(total), mode: modeLabel(), extra };
   renderProgress();
+  if (isPB || dailyFirst) { fanfare(); confetti(); } else { tone(660, 0.12, "triangle", 0.06); tone(880, 0.2, "triangle", 0.06, 0.12); }
+  $("announce").textContent = ""; setTimeout(() => $("announce").textContent = "Test finished. " + Math.round(wpm) + " words per minute, " + Math.round(acc) + " percent accuracy." +
+    (isPB ? " New personal best." : "") + (dmsg ? " " + dmsg : ""), 60);
   document.activeElement && document.activeElement.blur();  // stray keys must never press a button
 }
 let last = null;
@@ -397,6 +547,8 @@ let last = null;
 /* ---------- charts ---------- */
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function draw(cv, vals, color, emptyMsg) {
+  cv.setAttribute("role", "img");
+  cv.setAttribute("aria-label", (cv.dataset.label || "Chart") + (vals.length > 1 ? ": from " + Math.round(vals[0]) + " to " + Math.round(vals[vals.length - 1]) + " WPM, best " + Math.round(Math.max(...vals)) + " WPM" : ": not enough data yet"));
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute("height");
   cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
   const css = getComputedStyle(document.documentElement), dim = css.getPropertyValue("--dim").trim() || "#6b7785", hi = css.getPropertyValue("--hi").trim() || "#223041";
@@ -415,6 +567,9 @@ function renderProgress() {
   const avg = tests ? h.reduce((s, x) => s + x.acc, 0) / tests : 0, pts = h.reduce((s, x) => s + x.pts, 0);
   const card = (k, v, c) => `<div class="card"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`;
   $("totals").innerHTML = card("Tests", tests, "") + card("Best WPM", Math.round(best), "good") + card("Avg accuracy", avg.toFixed(1) + "%", "acc") + card("Level", levelFor(pts), "warn");
+  const si = streakInfo();
+  $("totals").innerHTML += card("Daily streak", si.streak + (si.streak === 1 ? " day" : " days"), "good");
+  $("dailypill").textContent = si.streak ? "Daily \uD83D\uDD25" + si.streak : "Daily";
   draw($("trend"), h.slice(-30).map(x => x.wpm), cssVar("--accent"), "Take a few tests to see your trend.");
   const ks = keyStats(), rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
   const cell = (k, label, cls) => {
@@ -422,28 +577,49 @@ function renderProgress() {
     const bg = rate === null ? "var(--keyoff)" : `rgba(255,93,115,${Math.min(1, 0.12 + rate * 3.5)})`;
     return `<div class="key ${cls || ""}" style="background:${bg}" title="${label}: ${a ? e + " errors in " + a + " tries" : "no data yet"}">${label}${rate !== null ? `<small>${Math.round(rate * 100)}%</small>` : ""}</div>`;
   };
+  const worst = Object.entries(ks).filter(([k, [a, e]]) => /^[a-z]$/.test(k) && a >= 8 && e > 0).map(([k, [a, e]]) => [k, e / a]).sort((x, y) => y[1] - x[1]).slice(0, 3);
+  $("kb").setAttribute("aria-label", worst.length ? "Keyboard heatmap. Highest error rates: " + worst.map(([k, r]) => k.toUpperCase() + " " + Math.round(r * 100) + " percent").join(", ") : "Keyboard heatmap. Not enough data yet.");
   $("kb").innerHTML = rows.map(r => `<div class="row">${[...r].map(c => cell(c, c)).join("")}</div>`).join("") + `<div class="row">${cell(" ", "space", "space")}</div>`;
 }
 
 /* ---------- events ---------- */
 document.addEventListener("keydown", e => {
+  if (e.target && e.target.id === "customtext") return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "Tab" || e.key === "Escape") { e.preventDefault(); return newTest(); }
   if (S && S.done) { if (e.key === "Enter" || e.key === " ") e.preventDefault(); if (e.key === "Enter") newTest(); return; }
   if (e.key === "Backspace") { e.preventDefault(); return back(); }
+  if (e.key === "Enter" && cfg.kind === "code") { e.preventDefault(); return press("\n"); }
   if (e.key.length === 1) { e.preventDefault(); press(e.key); }
 });
 $("cap").addEventListener("input", e => { for (const ch of e.target.value) press(ch); e.target.value = ""; }); // phones
 $("box").addEventListener("click", () => $("cap").focus({ preventScroll: true }));
 $("modes").addEventListener("click", e => {
-  const b = e.target.closest(".pill"); if (!b) return;
-  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p === b));
-  cfg = { kind: b.dataset.kind, n: +b.dataset.n }; newTest();
+  const b = e.target.closest(".pill[data-kind]"); if (!b) return;
+  document.querySelectorAll("#modes .pill[data-kind]").forEach(p => { p.classList.toggle("on", p === b); p.setAttribute("aria-pressed", p === b); });
+  cfg = { kind: b.dataset.kind, n: +b.dataset.n };
+  $("custombox").style.display = cfg.kind === "custom" ? "block" : "none";
+  if (cfg.kind === "custom") $("customtext").value = customText();
+  newTest();
+  if (cfg.kind === "custom" && !customText()) $("customtext").focus();
 });
+$("ghostbtn").onclick = () => { store.set("tt2_ghost_on", !ghostOn()); newTest(); };
+$("customgo").onclick = () => {
+  const c = cleanCustom($("customtext").value);
+  if (c.length < 10) { $("customerr").textContent = "Please enter at least 10 characters."; return; }
+  $("customerr").textContent = ""; $("customtext").value = c; store.set("tt2_custom", c); newTest();
+};
+function paintSound() { $("sound").textContent = "Sound: " + (soundOn() ? "on" : "off"); $("sound").setAttribute("aria-pressed", soundOn()); }
+$("sound").onclick = () => { store.set("tt2_sound", !soundOn()); paintSound(); tone(660, 0.1, "triangle", 0.06); $("sound").blur(); };
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("install").hidden = false; });
+$("install").onclick = async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; $("install").hidden = true; };
+addEventListener("appinstalled", () => { $("install").hidden = true; });
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 $("again").onclick = newTest;
 $("copy").onclick = () => {
   if (!last) return;
-  const txt = `Typing Tester v2: ${Math.round(last.wpm)} WPM at ${last.acc.toFixed(1)}% accuracy (${last.mode})`;
+  const txt = `Typing Tester v2: ${Math.round(last.wpm)} WPM at ${last.acc.toFixed(1)}% accuracy (${last.mode})` + (last.extra ? " \u00b7 " + last.extra : "");
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => $("copy").textContent = "Copied!").catch(() => $("copy").textContent = txt);
 };
 $("wipe").onclick = () => { if (confirm("Delete all saved results on this device?")) { localStorage.removeItem("tt2_history"); localStorage.removeItem("tt2_keys"); renderProgress(); } };
@@ -477,7 +653,7 @@ function resultImage(r) {
   g.font = "800 44px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#e6edf3"; g.fillText("typing", 70, 110);
   const tw = g.measureText("typing").width; g.fillStyle = "#4cc9f0"; g.fillText(".", 70 + tw, 110);
   const dw = g.measureText(".").width; g.fillStyle = "#e6edf3"; g.fillText("tester", 70 + tw + dw, 110);
-  g.font = "600 26px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText(r.mode + " test", 70, 160);
+  g.font = "600 26px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText(r.mode + (r.extra ? "  \u00b7  " + r.extra : ""), 70, 160);
   g.font = "800 230px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#3ddc97"; g.fillText(String(Math.round(r.wpm)), 62, 400);
   const nw = g.measureText(String(Math.round(r.wpm))).width;
   g.font = "700 46px -apple-system,Segoe UI,Arial,sans-serif"; g.fillStyle = "#6b7785"; g.fillText("WPM", 80 + nw, 400);
@@ -510,6 +686,8 @@ $("share").onclick = () => {
 };
 
 setTheme((document.documentElement.getAttribute("data-theme")) || "dark");
+document.querySelectorAll("#modes .pill[data-kind]").forEach(p => p.setAttribute("aria-pressed", p.classList.contains("on")));
+paintSound();
 newTest();
 </script>
 </body>
